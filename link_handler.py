@@ -117,6 +117,8 @@ def forward_to_running_instance(url, app_info):
 
 # System Tray Icon
 
+_config_window_lock = threading.Lock()
+
 def create_image():
     image = Image.new('RGB', (64, 64), color=(30, 144, 255))
     dc = ImageDraw.Draw(image)
@@ -124,14 +126,20 @@ def create_image():
     return image
 
 def open_config_window(icon, item):
-    window = ConfigWindow(
-        on_save_callback=load_config  # ty: ignore[unknown-argument]
-    )
-    window.update()
-    window.deiconify()
-    window.lift()
-    window.focus_force()
-    window.mainloop()
+    def run_config_window():
+        if not _config_window_lock.acquire(blocking=False):
+            return
+
+        try:
+            window = ConfigWindow(on_save_callback=load_config)
+            window.update()
+            window.deiconify()
+            window.lift()
+            window.mainloop()
+        finally:
+            _config_window_lock.release()
+
+    threading.Thread(target=run_config_window, name="PreviewBrowserConfig", daemon=True).start()
 
 
 def on_exit(icon, item):

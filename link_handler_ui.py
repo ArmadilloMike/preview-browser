@@ -82,6 +82,7 @@ class ConfigWindow(tk.Tk):
         self.create_widgets(apps)
 
         self.protocol("WM_DELETE_WINDOW", self.close_window)
+        self.bind("<Escape>", lambda _event: self.close_window())
 
     def create_widgets(self, initial_apps):
         frame = ttk.Frame(self, padding="15")
@@ -99,7 +100,8 @@ class ConfigWindow(tk.Tk):
         ttk.Label(frame, text="Preview Apps (Slack.exe)").grid(row=4, column=0, sticky="w")
         add_frame = ttk.Frame(frame)
         add_frame.grid(row=5, column=0, columnspan=2, sticky="we", pady=(2, 5))
-        ttk.Entry(add_frame, textvariable=self.new_app_var, width=60).pack(side="left", padx=(0, 5))
+        self.new_app_entry = ttk.Entry(add_frame, textvariable=self.new_app_var, width=60)
+        self.new_app_entry.pack(side="left", padx=(0, 5))
         ttk.Button(add_frame, text="Add App", command=self.add_app).pack(side="left")
         ttk.Button(add_frame, text="Remove Selected", command=self.remove_app).pack(side="left", padx=(5, 0))
 
@@ -111,8 +113,10 @@ class ConfigWindow(tk.Tk):
         btn_frame = ttk.Frame(frame)
         btn_frame.grid(row=7, column=0, columnspan=2, sticky="e")
 
-        ttk.Button(btn_frame, text="Cancel", command=self.destroy).pack(side="right", padx=(5, 0))
+        ttk.Button(btn_frame, text="Cancel", command=self.close_window).pack(side="right", padx=(5, 0))
         ttk.Button(btn_frame, text="Save", command=self.save_and_close).pack(side="right")
+
+        self.after(100, lambda: self.new_app_entry.focus_set())
 
     def browse_exe(self, target_var):
         filepath = filedialog.askopenfilename(
@@ -134,6 +138,7 @@ class ConfigWindow(tk.Tk):
             self.apps_listbox.delete(selected[0])
 
     def close_window(self):
+        self.quit()
         self.destroy()
 
 
@@ -146,6 +151,7 @@ class ConfigWindow(tk.Tk):
             preview_browser=self.prev_browser_var.get()
         )
 
+        self.quit()
         self.destroy()
 
         if self.on_save_callback:
@@ -154,10 +160,9 @@ class ConfigWindow(tk.Tk):
 
 if __name__ == "__main__":
     window = ConfigWindow(
-        on_save_callback=load_config  # ty: ignore[unknown-argument]
+        on_save_callback=load_config
     )
     window.update()
     window.deiconify()
     window.lift()
-    window.focus_force()
     window.mainloop()
