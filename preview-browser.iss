@@ -3,7 +3,7 @@
 #define MyAppPublisher "ArmadilloMike.Dev"
 #define MyAppURL "https://github.com/ArmadilloMike/preview-browser"
 #define MyAppExeName "link-handler.exe"
-#define MyAppIconName "app.ico"
+#define MyAppIconName "assets\app.ico"
 #define DoubleAmp(Value) StringChange(Value, "&", "&&")
 #define EscapeConstArgument(Value) StringChange(StringChange(StringChange(Value, "%", "%25"), ",", "%2c"), "}", "%7d")
 
@@ -17,7 +17,7 @@ AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 DefaultDirName={autopf}\{#MyAppName}
-SetupIconFile=assets\{#MyAppIconName}
+SetupIconFile={#MyAppIconName}
 UninstallDisplayIcon={app}\{#MyAppIconName}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -36,7 +36,7 @@ Source: "dist\link-handler\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignorevers
 Source: "dist\preview-browser\preview-browser.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "dist\link-handler\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "dist\preview-browser\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "assets\{#MyAppIconName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#MyAppIconName}"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
 ; 1. Define the URL Protocol Handler (ProgID)

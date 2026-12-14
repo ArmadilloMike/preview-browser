@@ -5,7 +5,7 @@ a = Analysis(
     ['link_handler.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('assets/app.ico', 'assets')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

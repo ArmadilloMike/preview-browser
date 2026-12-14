@@ -11,6 +11,7 @@ import sys
 from PIL import Image, ImageDraw
 import pygetwindow
 from link_handler_ui import ConfigWindow
+import sys
 
 preview_apps = ["Slack.exe"]
 regular_browser_path = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
@@ -119,11 +120,23 @@ def forward_to_running_instance(url, app_info):
 
 _config_window_lock = threading.Lock()
 
-def create_image():
+def create_fallback_image():
     image = Image.new('RGB', (64, 64), color=(30, 144, 255))
     dc = ImageDraw.Draw(image)
     dc.rectangle((16, 16, 48, 48), fill=(255, 255, 255))
     return image
+
+def create_image():
+    icon_path = os.path.join(os.path.dirname(sys.executable), "app.ico")
+
+    if getattr(sys, "frozen", False):
+        icon_path = os.path.join(sys._MEIPASS, "app.ico")  # ty: ignore[unresolved-attribute]
+
+    if os.path.exists(icon_path):
+        return Image.open(icon_path).convert("RGBA")
+
+    # Fallback icon
+    return create_fallback_image()
 
 def open_config_window(icon, item):
     def run_config_window():
