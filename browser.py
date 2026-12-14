@@ -158,6 +158,14 @@ class MainWindow(QMainWindow):
 
         if initial_url:
             self.web_viewer.set_url(QtCore.QUrl(initial_url))
+            self.bring_to_front()
+
+    def bring_to_front(self):
+        if self.isMinimized():
+            self.showNormal()
+        self.show()
+        self.raise_()
+        self.activateWindow()
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Preview Browser")
@@ -172,6 +180,7 @@ if __name__ == '__main__':
 
     window = MainWindow(initial_url=args.text)
     window.show()
+    window.bring_to_front()
     window.web_viewer.titleChanged.connect(
         lambda _: window.setWindowTitle(f"Preview Browser - {window.web_viewer.get_webpage_title()}")
     )
