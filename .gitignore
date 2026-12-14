@@ -244,3 +244,5 @@ cython_debug/
 #.idea/
 
 !/config.json
+!/Output/
+Output
